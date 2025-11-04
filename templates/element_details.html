@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Информация о {{ details.full_name }}{% endblock %}
+
+{% block content %}
+<div class="details-container" style="background-color: {{ details.color }};">
+    <h1>{{ details.full_name }} ({{ element_code }})</h1>
+
+    <div class="info-block">
+        <h2>Общая информация</h2>
+        <p>{{ details.description }}</p>
+    </div>
+
+    <div class="info-block">
+        <h2>Польза в медицине</h2>
+        <p>{{ details.medical_use }}</p>
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('index') }}">← Вернуться к таблице</a>
+    </div>
+</div>
+
+<style>
+    .details-container {
+        padding: 30px;
+        border-radius: 10px;
+        color: white; /* Белый текст на цветном фоне */
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        max-width: 600px;
+        margin: auto;
+    }
+    .info-block {
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .back-link {
+        margin-top: 30px;
+        text-align: center;
+    }
+    .back-link a {
+        color: white;
+        text-decoration: underline;
+        font-weight: bold;
+    }
+</style>
+
+{% endblock %}

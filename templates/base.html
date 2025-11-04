@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Главная страница{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="svg-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.createElement('div');
+            tooltip.id = 'tooltip';
+            document.body.appendChild(tooltip);
+
+            const hexGroups = document.querySelectorAll('.hex-group');
+
+            hexGroups.forEach(group => {
+                 group.addEventListener('mouseenter', function(e) {
+                    const name = this.getAttribute('data-name');
+                    const info = this.getAttribute('data-info');
+                    const code = this.getAttribute('data-code');
+
+
+                    tooltip.innerHTML =
+                        `<div class="tooltip-title">${name} (${code})</div>` +
+                        `<p>${info}</p>`;
+
+
+                    tooltip.style.display = 'block';
+
+
+                    document.addEventListener('mousemove', handleMouseMove);
+                });
+
+
+                group.addEventListener('mouseleave', function() {
+                    tooltip.style.display = 'none';
+                    document.removeEventListener('mousemove', handleMouseMove);
+                });
+            });
+
+
+            function handleMouseMove(e) {
+
+                tooltip.style.left = (e.pageX + 15) + 'px';
+                tooltip.style.top = (e.pageY - 10) + 'px';
+            }
+        });
+    </script>
+
+</body>
+</html>
+</body>
+</html>
+
+
+

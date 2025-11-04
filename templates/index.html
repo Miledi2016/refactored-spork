@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<svg
+        width="{{ svg_width }}"
+        height="{{ svg_height }}"
+        viewBox="0 0 {{ svg_width }} {{ svg_height }}"
+        xmlns="http://www.w3.org/2000/svg"
+>
+    {% for pos in HEX_POSITIONS %}
+    <a href="{{ url_for('element_page', element_code=pos.code) }}" style="text-decoration: none;">
+        <g class="hex-group"
+           transform="translate({{ pos.x }}, {{ pos.y }})"
+           data-name="{{ pos.name }}"
+           data-info="{{ pos.info }}"
+           data-code="{{ pos.code }}">
+
+
+            <polygon points="{{ MAIN_HEX_POINTS }}"
+                     fill="{{ pos.color }}"
+                     stroke="#000000" stroke-width="2"/>
+
+            <polygon points="{{ SMALL_HEX_POINTS }}"
+                     fill="{{ SMALL_HEX_COLOR }}"
+                     transform="rotate({{ ROTATION_ANGLE }})"/>
+
+            <text x="0" y="{{ -MAIN_SIDE * 0.45 }}"
+                  dominant-baseline="middle" text-anchor="middle"
+                  font-size="10" fill="{{ TEXT_COLOR }}" font-weight="bold">
+                {{ pos.code }}
+            </text>
+
+            <text x="0" y="{{ MAIN_SIDE * 0.45 }}"
+                  dominant-baseline="middle" text-anchor="middle"
+                  font-size="10" fill="{{ TEXT_COLOR }}">
+                {{ pos.name }}
+            </text>
+        </g>
+    </a> {% endfor %}
+
+    </svg>
+{% endblock %}
